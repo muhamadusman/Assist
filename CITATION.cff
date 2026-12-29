@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this code in your research, please cite our paper."
+title: "ASSIST: Generative AI for Brain MRI"
+type: software
+authors:
+  - family-names: "Usman Akbar"
+    given-names: "Muhammad"
+repository-code: "https://github.com/muhamadusman/Assist"
+license: MIT
+preferred-citation:
+  type: article
+  title: "Brain tumor segmentation using synthetic MR images - A comparison of GANs and diffusion models"
+  authors:
+    - family-names: "Usman Akbar"
+      given-names: "Muhammad"
+    - family-names: "Larsson"
+      given-names: "Måns"
+    - family-names: "Blystad"
+      given-names: "Ida"
+    - family-names: "Eklund"
+      given-names: "Anders"
+  journal: "Scientific Data"
+  volume: 11
+  issue: 1
+  start: 259
+  year: 2024
+  doi: "10.1038/s41597-024-03073-x"
