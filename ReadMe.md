@@ -69,9 +69,9 @@ The trained generative models and the generated synthetic images are shared on t
 If you use this code in your research, please cite our paper:
 
 ```bibtex
-@article{usman2024brain,
+@article{akbar2024brain,
   title     = {Brain tumor segmentation using synthetic MR images - A comparison of GANs and diffusion models},
-  author    = {Usman Akbar, Muhammad and Larsson, M{\aa}ns and Blystad, Ida and Eklund, Anders},
+  author    = {Akbar, Muhammad Usman and Larsson, M{\aa}ns and Blystad, Ida and Eklund, Anders},
   journal   = {Scientific Data},
   volume    = {11},
   number    = {1},

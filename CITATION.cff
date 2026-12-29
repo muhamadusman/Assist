@@ -3,16 +3,16 @@ message: "If you use this code in your research, please cite our paper."
 title: "ASSIST: Generative Models for Brain MRI"
 type: software
 authors:
-  - family-names: "Usman Akbar"
-    given-names: "Muhammad"
+  - family-names: "Akbar"
+    given-names: "Muhammad Usman"
 repository-code: "https://github.com/muhamadusman/Assist"
 license: MIT
 preferred-citation:
   type: article
   title: "Brain tumor segmentation using synthetic MR images - A comparison of GANs and diffusion models"
   authors:
-    - family-names: "Usman Akbar"
-      given-names: "Muhammad"
+    - family-names: "Akbar"
+      given-names: "Muhammad Usman"
     - family-names: "Larsson"
       given-names: "Måns"
     - family-names: "Blystad"
