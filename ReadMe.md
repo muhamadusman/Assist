@@ -1,6 +1,6 @@
 <div align="center">
 
-# ASSIST: Generative AI for Brain MRI
+# ASSIST: Generative Models for Brain MRI
 
 **Synthetic brain tumor MR images from GANs and diffusion models, and segmentation networks trained on them**
 

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code in your research, please cite our paper."
-title: "ASSIST: Generative AI for Brain MRI"
+title: "ASSIST: Generative Models for Brain MRI"
 type: software
 authors:
   - family-names: "Usman Akbar"
