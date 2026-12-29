@@ -1,12 +1,39 @@
-The code is an extension of StyleGAN3 provided by [NVlabs](https://github.com/NVlabs/stylegan3). By changing the provided files in the directories and then running the `train.py` file you can train the model
+# StyleGAN3
 
-A docker container is available which can be converted to a singularity container from the given command (singularity build stylegan3_pytorch_tf_latest.sif Dockerfile)
+Based on NVIDIA's [stylegan3](https://github.com/NVlabs/stylegan3) repository.
 
+## Setup
 
-Initiate Training : 
-launch.sh file can be executed using sbatch or the command (singularity exec --no-home --nv -H homeDirectory/  -B baseDirectory/  stylegan3_pytorch_tf_latest.sif python train.py --outdir=training_stylegan3-runs-313_gamm-5_fullAnnotations --cfg=stylegan3-t --data=stylegan3_modified/data/brats2020_313subjects_noaugmentation_singlesegmentationchannel_min15percentcoverage/T1/ --gpus=4 --batch=32 --gamma=5 --mirror=1) can be used to initiate the training 
-different Gamma values can used to train
+Clone the upstream repository and replace these files with ours, changing the hard-coded data paths:
 
-Initiate Sampling: 
-singularity exec --no-home --nv -H $PWD:homeDirectory/  -B baseDirectory/ stylegan3_pytorch_tf_latest.sif python gen_images.py --outdir=out_fullAnotations/313_styleGAN3_fullAnonation_Gamma8 --trunc=1 --seeds=2-100002 --network=savedmodel/network-snapshot-025000.pkl
-number of samples cab be controlled by changing the seeds value
+- `dataset.py` → `training/dataset.py`
+- `training_loop.py` → `training/training_loop.py`
+- `gen_images.py` → `gen_images.py`
+
+The upstream Docker container can be converted to a Singularity container:
+
+```bash
+singularity build stylegan3_pytorch_tf_latest.sif Dockerfile
+```
+
+## Training
+
+Different gamma values can be used. On a Slurm cluster, put the command in a script and submit it with `sbatch`.
+
+```bash
+singularity exec --no-home --nv -H homeDirectory/ -B baseDirectory/ \
+  stylegan3_pytorch_tf_latest.sif \
+  python train.py --outdir=outputDirectory --cfg=stylegan3-t --data=data/T1/ \
+  --gpus=4 --batch=32 --gamma=5 --mirror=1
+```
+
+## Sampling
+
+The range given to `--seeds` controls the number of samples.
+
+```bash
+singularity exec --no-home --nv -H $PWD:homeDirectory/ -B baseDirectory/ \
+  stylegan3_pytorch_tf_latest.sif \
+  python gen_images.py --outdir=outputDirectory --trunc=1 --seeds=2-100002 \
+  --network=savedmodel/network-snapshot-025000.pkl
+```
